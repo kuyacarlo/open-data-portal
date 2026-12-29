@@ -6,51 +6,51 @@ INSERT OR IGNORE INTO categories (name, description) VALUES ('Education', 'Educa
 
 INSERT INTO datasets (name, description, publisher_id, category_id, tags, size_bytes, latest_version_date, attribution, license, license_url)
 SELECT
-  'CHED Memorandum Orders Corpus (2000–2026)',
-  'Full-text OCR and structured Markdown corpus of 969 Commission on Higher Education (CHED) Memorandum Orders from 2000 to 2026. Includes CMO metadata, official PDF links, rich Markdown, plain text, and Parquet export. PDF binaries are not redistributed; original memoranda remain CHED publications.',
+  'CHED Memorandum Orders Corpus (1994–2026)',
+  'Full-text OCR and structured Markdown corpus of 1,247 Commission on Higher Education (CHED) issuances (1,207 CMOs and 40 Commission Orders) from 1994 to 2026. Includes CMO metadata, official PDF links, rich Markdown, plain text, and Parquet export (96.23% strict quality eval pass rate). PDF binaries are not redistributed; original memoranda remain CHED publications.',
   p.id,
   c.id,
   '["ched", "cmo", "higher-education", "memorandum-orders", "philippines", "legal", "ocr", "markdown"]',
-  29874906,
-  '2026-12-25',
+  30177135,
+  '2026-12-29',
   '[{"authors": ["Commission on Higher Education (CHED)"], "source_url": "https://legacy.ched.gov.ph/", "attribution_text": "Original CHED Memorandum Orders are publications of the Commission on Higher Education, Republic of the Philippines. Metadata and OCR/Markdown compilation are released under CC0 1.0; source PDFs are not redistributed by this dataset.", "license": "CC0 1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}]',
   'CC0 1.0',
   'https://creativecommons.org/publicdomain/zero/1.0/'
 FROM publishers p, categories c
 WHERE p.name = 'Commission on Higher Education' AND c.name = 'Education'
-  AND NOT EXISTS (SELECT 1 FROM datasets WHERE name = 'CHED Memorandum Orders Corpus (2000–2026)');
+  AND NOT EXISTS (SELECT 1 FROM datasets WHERE name = 'CHED Memorandum Orders Corpus (1994–2026)');
 
 INSERT INTO resources (dataset_id, name, description, mime_type, size_bytes, download_url, source_url)
 SELECT d.id,
-  'CHED CMO Corpus Parquet (969 CMOs)',
-  'Parquet export with one row per CMO and columns for metadata, Markdown content, and plain text.',
+  'CHED CMO Corpus Parquet (1,247 issuances)',
+  'Parquet export with one row per issuance (1,207 CMOs and 40 Commission Orders) and columns for metadata, Markdown content, and plain text.',
   'application/vnd.apache.parquet',
-  19828900,
+  18868400,
   'https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus/resolve/main/ched_cmos.parquet',
   'https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus'
-FROM datasets d WHERE d.name = 'CHED Memorandum Orders Corpus (2000–2026)'
-  AND NOT EXISTS (SELECT 1 FROM resources r WHERE r.dataset_id = d.id AND r.name = 'CHED CMO Corpus Parquet (969 CMOs)');
+FROM datasets d WHERE d.name = 'CHED Memorandum Orders Corpus (1994–2026)'
+  AND NOT EXISTS (SELECT 1 FROM resources r WHERE r.dataset_id = d.id AND r.name = 'CHED CMO Corpus Parquet (1,247 issuances)');
 
 INSERT INTO resources (dataset_id, name, description, mime_type, size_bytes, download_url, source_url)
 SELECT d.id,
-  'CHED CMO Corpus Markdown archive (969 files)',
-  'Compressed archive of all 969 rich Markdown CMO documents under downloads/<year>/ paths.',
+  'CHED CMO Corpus Markdown archive (1,247 files)',
+  'Compressed archive of all 1,247 rich Markdown CHED issuance documents under downloads/<year>/ paths.',
   'application/gzip',
-  9313099,
+  10306680,
   'https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus/resolve/main/markdown.tar.gz',
   'https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus'
-FROM datasets d WHERE d.name = 'CHED Memorandum Orders Corpus (2000–2026)'
-  AND NOT EXISTS (SELECT 1 FROM resources r WHERE r.dataset_id = d.id AND r.name = 'CHED CMO Corpus Markdown archive (969 files)');
+FROM datasets d WHERE d.name = 'CHED Memorandum Orders Corpus (1994–2026)'
+  AND NOT EXISTS (SELECT 1 FROM resources r WHERE r.dataset_id = d.id AND r.name = 'CHED CMO Corpus Markdown archive (1,247 files)');
 
 INSERT INTO resources (dataset_id, name, description, mime_type, size_bytes, download_url, source_url)
 SELECT d.id,
   'CHED CMO metadata CSV',
   'CMO metadata index in CSV format with year, CMO number, title, category, URL, page count, and download flags.',
   'text/csv',
-  289315,
+  390305,
   'https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus/resolve/main/metadata/cmo_index.csv',
   'https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus'
-FROM datasets d WHERE d.name = 'CHED Memorandum Orders Corpus (2000–2026)'
+FROM datasets d WHERE d.name = 'CHED Memorandum Orders Corpus (1994–2026)'
   AND NOT EXISTS (SELECT 1 FROM resources r WHERE r.dataset_id = d.id AND r.name = 'CHED CMO metadata CSV');
 
 INSERT INTO resources (dataset_id, name, description, mime_type, size_bytes, download_url, source_url)
@@ -58,8 +58,8 @@ SELECT d.id,
   'CHED CMO metadata JSONL',
   'CMO metadata index in JSON Lines format with the same fields as the CSV.',
   'application/x-ndjson',
-  443592,
+  611750,
   'https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus/resolve/main/metadata/cmo_index.jsonl',
   'https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus'
-FROM datasets d WHERE d.name = 'CHED Memorandum Orders Corpus (2000–2026)'
+FROM datasets d WHERE d.name = 'CHED Memorandum Orders Corpus (1994–2026)'
   AND NOT EXISTS (SELECT 1 FROM resources r WHERE r.dataset_id = d.id AND r.name = 'CHED CMO metadata JSONL');

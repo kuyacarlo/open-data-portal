@@ -354,8 +354,8 @@
       ]
     },
     {
-      "name": "CHED Memorandum Orders Corpus (2000–2026)",
-      "description": "Full-text OCR and structured Markdown corpus of 969 Commission on Higher Education (CHED) Memorandum Orders from 2000 to 2026. Includes CMO metadata, official PDF links, rich Markdown, plain text, and Parquet export. PDF binaries are not redistributed; original memoranda remain CHED publications.",
+      "name": "CHED Memorandum Orders Corpus (1994–2026)",
+      "description": "Full-text OCR and structured Markdown corpus of 1,247 Commission on Higher Education (CHED) issuances (1,207 CMOs and 40 Commission Orders) from 1994 to 2026. Includes CMO metadata, official PDF links, rich Markdown, plain text, and Parquet export (96.23% strict quality eval pass rate). PDF binaries are not redistributed; original memoranda remain CHED publications.",
       "tags": [
         "ched",
         "cmo",
@@ -368,7 +368,7 @@
       ],
       "publisher_name": "Commission on Higher Education",
       "category_name": "Education",
-      "latest_version_date": "2026-12-25",
+      "latest_version_date": "2026-12-29",
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "attribution": [
@@ -384,19 +384,19 @@
       ],
       "resources": [
         {
-          "name": "CHED CMO Corpus Parquet (969 CMOs)",
-          "description": "Parquet export with one row per CMO and columns for metadata, Markdown content, and plain text.",
+          "name": "CHED CMO Corpus Parquet (1,247 issuances)",
+          "description": "Parquet export with one row per issuance (1,207 CMOs and 40 Commission Orders) and columns for metadata, Markdown content, and plain text.",
           "download_url": "https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus/resolve/main/ched_cmos.parquet",
           "source_url": "https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus",
-          "size": 19828900,
+          "size": 18868400,
           "mime_type": "application/vnd.apache.parquet"
         },
         {
-          "name": "CHED CMO Corpus Markdown archive (969 files)",
-          "description": "Compressed archive of all 969 rich Markdown CMO documents under downloads/<year>/ paths.",
+          "name": "CHED CMO Corpus Markdown archive (1,247 files)",
+          "description": "Compressed archive of all 1,247 rich Markdown CHED issuance documents under downloads/<year>/ paths.",
           "download_url": "https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus/resolve/main/markdown.tar.gz",
           "source_url": "https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus",
-          "size": 9313099,
+          "size": 10306680,
           "mime_type": "application/gzip"
         },
         {
@@ -404,7 +404,7 @@
           "description": "CMO metadata index in CSV format with year, CMO number, title, category, URL, page count, and download flags.",
           "download_url": "https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus/resolve/main/metadata/cmo_index.csv",
           "source_url": "https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus",
-          "size": 289315,
+          "size": 390305,
           "mime_type": "text/csv"
         },
         {
@@ -412,7 +412,7 @@
           "description": "CMO metadata index in JSON Lines format with the same fields as the CSV.",
           "download_url": "https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus/resolve/main/metadata/cmo_index.jsonl",
           "source_url": "https://huggingface.co/datasets/kuyacarlo/ched-cmo-corpus",
-          "size": 443592,
+          "size": 611750,
           "mime_type": "application/x-ndjson"
         }
       ]
