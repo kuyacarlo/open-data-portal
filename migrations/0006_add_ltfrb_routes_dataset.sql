@@ -29,7 +29,7 @@ SELECT d.id,
   'One row per route flattened for analysis, with route metadata, parsed terminals, endpoint resolution status, resolved coordinates, and geometry flags.',
   'application/vnd.apache.parquet',
   365015,
-  'https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/main/data/routes.parquet',
+  'https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/27c75559c1840c55ba12ee2e528017c7c0f16ae4/data/routes.parquet',
   'https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map'
 FROM datasets d WHERE d.name = 'LTFRB Public Utility Vehicle Routes (Philippines)'
   AND NOT EXISTS (SELECT 1 FROM resources r WHERE r.dataset_id = d.id AND r.name = 'LTFRB PUV Routes Parquet (6,502 routes)');
@@ -40,7 +40,7 @@ SELECT d.id,
   'One Feature per route; LineString geometry where OSRM road geometry exists (2,184 routes), null geometry otherwise. Straight-line fallbacks are never published.',
   'application/geo+json',
   16216671,
-  'https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/main/data/routes.geojson',
+  'https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/27c75559c1840c55ba12ee2e528017c7c0f16ae4/data/routes.geojson',
   'https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map'
 FROM datasets d WHERE d.name = 'LTFRB Public Utility Vehicle Routes (Philippines)'
   AND NOT EXISTS (SELECT 1 FROM resources r WHERE r.dataset_id = d.id AND r.name = 'LTFRB PUV Routes GeoJSON (6,502 features)');
@@ -51,7 +51,7 @@ SELECT d.id,
   'One Point Feature per resolved origin or destination with status (7,146 geocoded, 1,069 city_estimate), confidence, OSM id, and override/alias provenance. Unresolved endpoints are omitted.',
   'application/geo+json',
   4772977,
-  'https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/main/data/endpoints.geojson',
+  'https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/27c75559c1840c55ba12ee2e528017c7c0f16ae4/data/endpoints.geojson',
   'https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map'
 FROM datasets d WHERE d.name = 'LTFRB Public Utility Vehicle Routes (Philippines)'
   AND NOT EXISTS (SELECT 1 FROM resources r WHERE r.dataset_id = d.id AND r.name = 'LTFRB Route Endpoints GeoJSON (8,215 resolved points)');

@@ -406,7 +406,7 @@
         {
           "name": "LTFRB PUV Routes Parquet (6,502 routes)",
           "description": "One row per route flattened for analysis, with route metadata, parsed terminals, endpoint resolution status, resolved coordinates, and geometry flags.",
-          "download_url": "https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/main/data/routes.parquet",
+          "download_url": "https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/27c75559c1840c55ba12ee2e528017c7c0f16ae4/data/routes.parquet",
           "source_url": "https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map",
           "size": 365015,
           "mime_type": "application/vnd.apache.parquet"
@@ -414,7 +414,7 @@
         {
           "name": "LTFRB PUV Routes GeoJSON (6,502 features)",
           "description": "One Feature per route; LineString geometry where OSRM road geometry exists (2,184 routes), null geometry otherwise. Straight-line fallbacks are never published.",
-          "download_url": "https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/main/data/routes.geojson",
+          "download_url": "https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/27c75559c1840c55ba12ee2e528017c7c0f16ae4/data/routes.geojson",
           "source_url": "https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map",
           "size": 16216671,
           "mime_type": "application/geo+json"
@@ -422,7 +422,7 @@
         {
           "name": "LTFRB Route Endpoints GeoJSON (8,215 resolved points)",
           "description": "One Point Feature per resolved origin or destination with status (7,146 geocoded, 1,069 city_estimate), confidence, OSM id, and override/alias provenance. Unresolved endpoints are omitted.",
-          "download_url": "https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/main/data/endpoints.geojson",
+          "download_url": "https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map/resolve/27c75559c1840c55ba12ee2e528017c7c0f16ae4/data/endpoints.geojson",
           "source_url": "https://huggingface.co/datasets/kuyacarlo/ltfrb-routes-map",
           "size": 4772977,
           "mime_type": "application/geo+json"
